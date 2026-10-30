@@ -1,0 +1,61 @@
+import { Link } from "@tanstack/react-router";
+import { ShoppingCart, Leaf } from "lucide-react";
+import type { ReactNode } from "react";
+import { useStore } from "@/lib/store";
+
+const links = [
+  { to: "/", label: "Catálogo" },
+  { to: "/carrito", label: "Carrito" },
+  { to: "/pedidos", label: "Mis pedidos" },
+  { to: "/pqrs", label: "PQRS" },
+  { to: "/admin", label: "Administrador" },
+  { to: "/ciclo", label: "Ciclo del prototipo" },
+] as const;
+
+export function Shell({ children }: { children: ReactNode }) {
+  const { cart } = useStore();
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-20 border-b bg-card/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
+          <Link to="/" className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
+            <Leaf className="h-6 w-6" /> FamiHogar
+          </Link>
+          <nav className="flex flex-1 flex-wrap gap-1">
+            {links.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="rounded-full px-3 py-1.5 text-base text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
+                activeProps={{ className: "bg-secondary text-secondary-foreground font-semibold" }}
+                activeOptions={{ exact: true }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <Link to="/carrito" className="relative rounded-full bg-primary p-2.5 text-primary-foreground" aria-label="Ver carrito">
+            <ShoppingCart className="h-5 w-5" />
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 rounded-full bg-accent px-1.5 text-sm font-bold text-accent-foreground">
+                {count}
+              </span>
+            )}
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <footer className="border-t py-6 text-center text-sm text-muted-foreground">
+        Prototipo funcional · Proyecto de Software · Corporación Universitaria Iberoamericana · 2026
+      </footer>
+    </div>
+  );
+}
+
+export const card = "rounded-2xl border bg-card p-5 shadow-soft";
+export const btn =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
+export const btnGhost =
+  "inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-base font-semibold hover:bg-secondary";
+export const input = "w-full rounded-xl border border-input bg-card px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-ring";
