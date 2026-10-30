@@ -37,7 +37,7 @@ function Cart() {
 
   const changeQty = (id: string, d: number) => {
     const l = lines.find((x) => x.productId === id)!;
-    if (d > 0 && !canAddToCart(l.p.stock, l.qty)) return toast.error("No hay más unidades en stock");
+    if (d > 0 && !canAddToCart(l.p.stock, l.qty)) { toast.error("No hay más unidades en stock"); return; }
     set((s) => ({
       ...s,
       cart: s.cart.map((c) => (c.productId === id ? { ...c, qty: c.qty + d } : c)).filter((c) => c.qty > 0),
@@ -70,8 +70,8 @@ function Cart() {
   };
 
   const placeOrder = () => {
-    if (delivery === "domicilio" && address.trim().length < 5) return toast.error("Escribe la dirección de entrega");
-    if (payment !== "efectivo" && !receipt) return toast.error("Adjunta el comprobante de pago");
+    if (delivery === "domicilio" && address.trim().length < 5) { toast.error("Escribe la dirección de entrega"); return; }
+    if (payment !== "efectivo" && !receipt) { toast.error("Adjunta el comprobante de pago"); return; }
     const order = {
       id: newId("PED"),
       date: new Date().toISOString(),

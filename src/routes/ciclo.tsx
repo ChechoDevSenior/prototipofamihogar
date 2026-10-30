@@ -73,7 +73,7 @@ function Ciclo() {
             <thead className="text-muted-foreground"><tr><th className="py-2">Tipo</th><th>Características</th><th>Aplicabilidad</th><th>Uso en FamiHogar</th></tr></thead>
             <tbody>
               {tipos.map((r) => (
-                <tr key={r[0]} className={`border-t align-top ${r[3].startsWith("ELEGIDO") ? "bg-secondary" : ""}`}>
+                <tr key={r[0]} className={`border-t align-top ${r[3]?.startsWith("ELEGIDO") ? "bg-secondary" : ""}`}>
                   {r.map((c, i) => <td key={i} className={`py-2 pr-3 ${i === 0 ? "font-semibold" : ""}`}>{c}</td>)}
                 </tr>
               ))}

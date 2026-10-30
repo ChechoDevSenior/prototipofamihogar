@@ -36,9 +36,9 @@ export type Order = {
   date: string;
   items: { productId: string; name: string; price: number; qty: number }[];
   delivery: Delivery;
-  address?: string;
+  address?: string | undefined;
   payment: PaymentMethod;
-  receipt?: string;
+  receipt?: string | undefined;
   subtotal: number;
   deliveryFee: number;
   discount: number;
@@ -52,7 +52,7 @@ export type Pqrs = {
   type: "Petición" | "Queja" | "Reclamo" | "Sugerencia";
   email: string;
   message: string;
-  answer?: string;
+  answer?: string | undefined;
 };
 
 export const SEED_PRODUCTS: Product[] = [

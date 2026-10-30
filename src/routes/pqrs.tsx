@@ -25,8 +25,8 @@ function PqrsPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return toast.error("Correo inválido");
-    if (message.trim().length < 10) return toast.error("Describe tu solicitud (mín. 10 caracteres)");
+    if (!/^\S+@\S+\.\S+$/.test(email)) { toast.error("Correo inválido"); return; }
+    if (message.trim().length < 10) { toast.error("Describe tu solicitud (mín. 10 caracteres)"); return; }
     const item: Pqrs = { id: newId("RAD"), date: new Date().toISOString(), type, email, message };
     set((s) => ({ ...s, pqrs: [item, ...s.pqrs] }));
     toast.success(`Radicado ${item.id} enviado a ${email}. Respuesta en ${PQRS_RESPONSE_HOURS} h.`);
