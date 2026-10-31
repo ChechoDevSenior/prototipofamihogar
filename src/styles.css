@@ -117,3 +117,18 @@
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility fade-end {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+}
+@utility fade-end-none {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
