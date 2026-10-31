@@ -22,7 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link to="/" className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
             <Leaf className="h-6 w-6" /> FamiHogar
           </Link>
-          <nav className="no-scrollbar order-last -mx-4 flex w-full flex-nowrap gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:w-auto sm:flex-1 sm:overflow-visible sm:px-0 sm:pb-0">
+          <nav className="no-scrollbar fade-end order-last -mx-4 flex w-full flex-nowrap gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:w-auto sm:flex-1 sm:overflow-visible sm:px-0 sm:pb-0 sm:fade-end-none">
             {links.map((l) => (
               <Link
                 key={l.to}
