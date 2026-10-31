@@ -18,16 +18,16 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="border-b bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:py-3">
           <Link to="/" className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
             <Leaf className="h-6 w-6" /> FamiHogar
           </Link>
-          <nav className="flex flex-1 flex-wrap gap-1">
+          <nav className="no-scrollbar order-last -mx-4 flex w-full flex-nowrap gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:w-auto sm:flex-1 sm:overflow-visible sm:px-0 sm:pb-0">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className="rounded-full px-3 py-1.5 text-base text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
+                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-base text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
                 activeProps={{ className: "bg-secondary text-secondary-foreground font-semibold" }}
                 activeOptions={{ exact: true }}
               >
