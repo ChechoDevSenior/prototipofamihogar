@@ -17,7 +17,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const count = cart.reduce((s, c) => s + c.qty, 0);
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b bg-card/90 backdrop-blur">
+      <header className="border-b bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
           <Link to="/" className="flex items-center gap-2 font-display text-2xl font-bold text-primary">
             <Leaf className="h-6 w-6" /> FamiHogar
