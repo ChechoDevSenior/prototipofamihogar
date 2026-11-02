@@ -16,8 +16,8 @@ type State = {
   cart: CartItem[];
   orders: Order[];
   pqrs: Pqrs[];
-  users?: User[];
-  session?: string | null;
+  users: User[];
+  session: string | null;
 };
 type Ctx = State & {
   loaded: boolean;
