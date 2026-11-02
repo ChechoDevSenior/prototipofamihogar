@@ -76,7 +76,7 @@ export function AuthScreen() {
               </p>
             </form>
           ) : (
-            <form onSubmit={register} className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={register} autoComplete="off" className="grid gap-4 sm:grid-cols-2">
               <div><label className={label}>Nombres</label><input name="nombres" required className={input} /></div>
               <div><label className={label}>Apellidos</label><input name="apellidos" required className={input} /></div>
               <div>
