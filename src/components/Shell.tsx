@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { ShoppingCart, Leaf } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ShoppingCart, Leaf, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 import { useStore } from "@/lib/store";
+import { AuthScreen } from "@/components/AuthScreen";
 
 const links = [
   { to: "/", label: "Catálogo" },
@@ -13,8 +14,15 @@ const links = [
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { cart } = useStore();
+  const { cart, loaded, currentUser, set } = useStore();
+  const navigate = useNavigate();
   const count = cart.reduce((s, c) => s + c.qty, 0);
+  if (!loaded) return <div className="min-h-screen" />;
+  if (!currentUser) return <AuthScreen />;
+  const logout = () => {
+    set((s) => ({ ...s, session: null }));
+    navigate({ to: "/", replace: true });
+  };
   return (
     <div className="min-h-screen">
       <header className="border-b bg-card">
@@ -35,7 +43,8 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Link to="/carrito" className="relative rounded-full bg-primary p-2.5 text-primary-foreground" aria-label="Ver carrito">
+          <span className="ml-auto hidden text-sm text-muted-foreground md:inline">Hola, {currentUser.nombres}</span>
+          <Link to="/carrito" className="relative ml-auto rounded-full bg-primary p-2.5 text-primary-foreground md:ml-0" aria-label="Ver carrito">
             <ShoppingCart className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -right-1 -top-1 rounded-full bg-accent px-1.5 text-sm font-bold text-accent-foreground">
@@ -43,6 +52,9 @@ export function Shell({ children }: { children: ReactNode }) {
               </span>
             )}
           </Link>
+          <button onClick={logout} className="rounded-full border p-2.5 hover:bg-secondary" aria-label="Cerrar sesión" title="Cerrar sesión">
+            <LogOut className="h-5 w-5" />
+          </button>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
