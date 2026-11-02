@@ -43,8 +43,8 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <span className="ml-auto hidden text-sm text-muted-foreground md:inline">Hola, {currentUser.nombres}</span>
-          <Link to="/carrito" className="relative ml-auto rounded-full bg-primary p-2.5 text-primary-foreground md:ml-0" aria-label="Ver carrito">
+          <span className="ml-auto max-w-28 truncate text-sm font-semibold text-muted-foreground sm:max-w-none">Hola, {currentUser.nombres}</span>
+          <Link to="/carrito" className="relative rounded-full bg-primary p-2.5 text-primary-foreground" aria-label="Ver carrito">
             <ShoppingCart className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -right-1 -top-1 rounded-full bg-accent px-1.5 text-sm font-bold text-accent-foreground">
