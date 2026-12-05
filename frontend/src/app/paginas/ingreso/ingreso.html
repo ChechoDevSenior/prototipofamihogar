@@ -1,0 +1,17 @@
+<section class="tarjeta angosta">
+  <h1>{{ registrando() ? 'Crear cuenta' : 'Ingresar' }}</h1>
+  <form class="formulario" (ngSubmit)="enviar()">
+    @if (registrando()) {
+      <label>Nombres <input class="campo" name="nombres" [(ngModel)]="datos.nombres" required /></label>
+      <label>Apellidos <input class="campo" name="apellidos" [(ngModel)]="datos.apellidos" required /></label>
+    }
+    <label>Correo <input class="campo" type="email" name="correo" [(ngModel)]="datos.correo" required /></label>
+    <label>Contraseña
+      <input class="campo" type="password" name="contrasena" [(ngModel)]="datos.contrasena" required />
+    </label>
+    <button class="boton" type="submit">{{ registrando() ? 'Registrarme' : 'Ingresar' }}</button>
+  </form>
+  <button class="enlace" (click)="registrando.set(!registrando())">
+    {{ registrando() ? '¿Ya tienes cuenta? Ingresa' : '¿No tienes cuenta? Regístrate' }}
+  </button>
+</section>

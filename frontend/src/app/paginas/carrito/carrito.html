@@ -1,0 +1,65 @@
+@if (servicio.carrito().vacio()) {
+  <div class="tarjeta centrada">
+    <h1>Tu carrito está vacío</h1>
+    <p class="tenue">Explora el catálogo y agrega productos.</p>
+    <a class="boton" routerLink="/">Ir al catálogo</a>
+  </div>
+} @else {
+  <div class="dos-columnas">
+    <section class="tarjeta">
+      <h1>Carrito de compras</h1>
+      <ul class="lista">
+        @for (l of servicio.carrito().lineas; track l.producto.id) {
+          <li class="linea">
+            <span class="emoji-chico">{{ l.producto.emoji }}</span>
+            <div class="crece">
+              <p><b>{{ l.producto.nombre }} · {{ l.producto.marca }}</b></p>
+              <p class="tenue">{{ cop(l.producto.precio) }} c/u</p>
+            </div>
+            <div class="cantidad">
+              <button class="boton-claro" aria-label="Restar" (click)="cambiar(l.producto, l.cantidad - 1)">−</button>
+              <b>{{ l.cantidad }}</b>
+              <button class="boton-claro" aria-label="Sumar" (click)="cambiar(l.producto, l.cantidad + 1)">+</button>
+            </div>
+            <b class="subtotal">{{ cop(l.subtotal) }}</b>
+            <button class="quitar" aria-label="Eliminar" (click)="cambiar(l.producto, 0)">✕</button>
+          </li>
+        }
+      </ul>
+      <button class="boton-claro" (click)="cotizar()">Descargar cotización PDF</button>
+    </section>
+
+    <aside class="tarjeta">
+      <h2>Finalizar compra</h2>
+      <fieldset>
+        <legend>Entrega</legend>
+        <label class="check"><input type="radio" name="entrega" [checked]="entrega() === 'domicilio'"
+               (change)="entrega.set('domicilio')" /> Domicilio Usaquén (+$5.000)</label>
+        <label class="check"><input type="radio" name="entrega" [checked]="entrega() === 'recoger'"
+               (change)="entrega.set('recoger')" /> Recoger en punto de venta</label>
+        @if (entrega() === 'domicilio') {
+          <input class="campo" placeholder="Dirección (ej. Cra 19 #140-20)" [(ngModel)]="direccion" />
+        }
+      </fieldset>
+      <fieldset>
+        <legend>Método de pago</legend>
+        @for (p of pagos; track p[0]) {
+          <label class="check"><input type="radio" name="pago" [checked]="pago() === p[0]"
+                 (change)="pago.set(p[0])" /> {{ p[1] }}</label>
+        }
+        @if (pago() !== 'efectivo') {
+          <div class="nota">
+            <p>Transfiere a Nequi <b>300 000 0000</b> y adjunta el comprobante. El administrador lo validará.</p>
+            <input type="file" accept="image/*,.pdf" (change)="elegirArchivo($event)" />
+          </div>
+        }
+      </fieldset>
+      <dl class="totales">
+        <div><dt>Subtotal</dt><dd>{{ cop(totales().subtotal) }}</dd></div>
+        <div><dt>Domicilio</dt><dd>{{ cop(totales().domicilio) }}</dd></div>
+        <div class="total"><dt>Total</dt><dd>{{ cop(totales().total) }}</dd></div>
+      </dl>
+      <button class="boton ancho" (click)="confirmar()">Confirmar pedido</button>
+    </aside>
+  </div>
+}

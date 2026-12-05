@@ -29,10 +29,11 @@ class Usuario:
     apellidos: str
     correo: str
     hash_contrasena: str
+    rol: str = "cliente"
 
     @classmethod
     def crear(cls, nombres: str, apellidos: str, correo: str,
-              contrasena: str) -> Result:
+              contrasena: str, rol: str = "cliente") -> Result:
         if not correo_valido(correo):
             return Result.fallo("correo_invalido")
         if len(contrasena) < LONGITUD_MINIMA_CONTRASENA:
@@ -40,7 +41,7 @@ class Usuario:
         sal = secrets.token_hex(16)
         guardado = f"{sal}${_hash(contrasena, sal)}"
         return Result.exito(cls(nombres, apellidos, correo.lower(),
-                                guardado))
+                                guardado, rol))
 
     def verificar_contrasena(self, contrasena: str) -> bool:
         sal, esperado = self.hash_contrasena.split("$", 1)

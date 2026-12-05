@@ -14,6 +14,8 @@ backend/
     api/              endpoints Flask
   tests/
     unit/             pruebas del dominio y los servicios
+    integration/      pruebas de la API con Flask test client y mongomock
+  run.py              arranca la API contra MongoDB
 ```
 
 El dominio no depende de Flask ni de MongoDB. Los errores esperables del
@@ -27,8 +29,13 @@ cd backend
 python -m venv .venv
 .venv\Scripts\activate          # Windows (en Linux/Mac: source .venv/bin/activate)
 pip install -r requirements.txt
-python -m pytest -q
+python -m pytest -q      # pruebas
+python run.py            # API en http://localhost:5000 (requiere MongoDB)
 ```
+
+Cada petición imprime dos líneas con `request_id` y el usuario
+(`Action=start` y `Action=end status=... success|failed reason=...`), pensadas
+para revisarlas en CloudWatch o en la consola.
 
 ## Reglas de negocio cubiertas
 

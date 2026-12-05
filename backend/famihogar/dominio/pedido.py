@@ -46,6 +46,7 @@ class Pedido:
     totales: Totales
     estado: EstadoPedido
     plazo_reenvio: datetime | None = field(default=None)
+    cliente: str | None = field(default=None)
 
     @classmethod
     def crear(cls, id, carrito: Carrito, entrega: Entrega, direccion,

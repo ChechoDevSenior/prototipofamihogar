@@ -1,0 +1,85 @@
+<section class="hero">
+  <p class="hero-zona">Usaquén · Cedritos · Santa Bárbara · El Contador</p>
+  <h1>El aseo de tu hogar, sin filas y al mejor precio.</h1>
+  <p>Compara precio por litro o kilo, cotiza en PDF y recibe en casa por $5.000.</p>
+</section>
+
+<div class="filtros">
+  <input class="campo" placeholder="Buscar producto o marca…" aria-label="Buscar"
+         [(ngModel)]="busqueda" (ngModelChange)="buscar()" />
+  <select class="campo" aria-label="Categoría" [(ngModel)]="categoria" (ngModelChange)="buscar()">
+    <option value="">Todas</option>
+    @for (c of categorias(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+  <select class="campo" aria-label="Ordenar" [(ngModel)]="orden" (ngModelChange)="buscar()">
+    <option value="unidad">Menor precio por unidad</option>
+    <option value="precio">Menor precio</option>
+    <option value="valoracion">Mejor valorados</option>
+  </select>
+</div>
+
+@if (comparados().length) {
+  <section class="tarjeta">
+    <h2>Comparador ({{ comparados().length }}/3)</h2>
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr><th>Producto</th><th>Precio</th><th>Contenido</th><th>Precio por unidad</th>
+              <th>Valoración</th><th>Características</th></tr>
+        </thead>
+        <tbody>
+          @for (p of comparados(); track p.id) {
+            <tr>
+              <td><b>{{ p.nombre }} · {{ p.marca }}</b></td>
+              <td>{{ cop(p.precio) }}</td>
+              <td>{{ p.tamano }} {{ p.unidad }}</td>
+              <td [class.mejor]="p.precioPorUnidad === mejorPrecioUnidad()">
+                {{ cop(p.precioPorUnidad) }} / {{ p.etiquetaUnidad }}
+                @if (p.precioPorUnidad === mejorPrecioUnidad()) { ✓ mejor }
+              </td>
+              <td>{{ p.valoracion }} ★</td>
+              <td>{{ p.etiquetas.join(', ') || '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}
+
+<div class="rejilla">
+  @for (p of productos(); track p.id) {
+    <article class="tarjeta producto" [class.agotado]="!p.disponible()">
+      <div class="producto-cabecera">
+        <span class="emoji" aria-hidden="true">{{ p.emoji }}</span>
+        <span class="etiqueta">{{ p.categoria }}</span>
+      </div>
+      <h3>{{ p.nombre }}</h3>
+      <p class="tenue">{{ p.marca }} · {{ p.tamano }} {{ p.unidad }}</p>
+      <p>★ {{ p.valoracion }}</p>
+      <div class="chips">
+        @for (e of p.etiquetas; track e) { <span class="chip">{{ e }}</span> }
+      </div>
+      <div class="producto-pie">
+        <p class="precio">{{ cop(p.precio) }}</p>
+        <p class="tenue">{{ cop(p.precioPorUnidad) }} por {{ p.etiquetaUnidad }}</p>
+        @if (!p.disponible()) {
+          <p class="alerta-error">Producto no disponible</p>
+        } @else if (p.ultimasUnidades()) {
+          <p class="alerta-aviso">¡Últimas {{ p.stock }} unidades!</p>
+        }
+        <div class="acciones">
+          <button class="boton" [disabled]="!p.disponible()" (click)="agregar(p)">+ Agregar</button>
+          <label class="check">
+            <input type="checkbox" [checked]="comparando().includes(p.id)"
+                   (change)="alternarComparar(p.id)" /> Comparar
+          </label>
+        </div>
+      </div>
+    </article>
+  } @empty {
+    <p class="tenue">No encontramos productos con esa búsqueda.</p>
+  }
+</div>

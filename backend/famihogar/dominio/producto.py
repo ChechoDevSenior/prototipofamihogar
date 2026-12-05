@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from famihogar.dominio.result import Result
 from famihogar.dominio.tipos import Unidad
@@ -18,16 +18,22 @@ class Producto:
     tamano: int
     unidad: Unidad
     stock: int
+    valoracion: float = 0.0
+    etiquetas: list[str] = field(default_factory=list)
+    emoji: str = ""
 
     @classmethod
     def crear(cls, id, nombre, marca, categoria, precio, tamano, unidad,
-              stock) -> Result:
+              stock, valoracion=0.0, etiquetas=None, emoji="") -> Result:
         if precio <= 0:
             return Result.fallo("precio_invalido")
         if tamano <= 0:
             return Result.fallo("tamano_invalido")
+        if stock < 0:
+            return Result.fallo("stock_invalido")
         return Result.exito(cls(id, nombre, marca, categoria, precio,
-                                tamano, Unidad(unidad), stock))
+                                tamano, Unidad(unidad), stock, valoracion,
+                                list(etiquetas or []), emoji))
 
     def precio_por_unidad(self) -> tuple[float, str]:
         """Precio por litro, por kilo o por unidad, para comparar."""
@@ -41,3 +47,11 @@ class Producto:
 
     def descontar(self, cantidad: int) -> None:
         self.stock -= cantidad
+
+    def ajustar_stock(self, stock) -> Result:
+        if not isinstance(stock, int) or isinstance(stock, bool):
+            return Result.fallo("stock_invalido")
+        if stock < 0:
+            return Result.fallo("stock_invalido")
+        self.stock = stock
+        return Result.exito(self)

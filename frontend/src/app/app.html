@@ -1,0 +1,27 @@
+<header class="barra">
+  <a class="marca" routerLink="/">FamiHogar</a>
+  <nav>
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
+    <a routerLink="/carrito" routerLinkActive="activo">Carrito ({{ carrito.carrito().unidades }})</a>
+    @if (sesion.sesion()) {
+      <a routerLink="/pedidos" routerLinkActive="activo">Mis pedidos</a>
+    }
+    <a routerLink="/pqrs" routerLinkActive="activo">PQRS</a>
+    @if (sesion.esAdmin()) {
+      <a routerLink="/admin" routerLinkActive="activo">Administrador</a>
+    }
+    @if (sesion.sesion(); as s) {
+      <button class="enlace" (click)="salir()">Salir ({{ s.nombres }})</button>
+    } @else {
+      <a routerLink="/ingreso" routerLinkActive="activo">Ingresar</a>
+    }
+  </nav>
+</header>
+
+@if (avisos.actual(); as aviso) {
+  <div class="aviso" [class.error]="aviso.tipo === 'error'" role="status">{{ aviso.texto }}</div>
+}
+
+<main class="contenido">
+  <router-outlet />
+</main>

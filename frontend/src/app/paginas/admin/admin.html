@@ -1,0 +1,70 @@
+<h1>Panel del administrador</h1>
+<nav class="pestanas">
+  <button [class.activa]="pestana() === 'pedidos'" (click)="pestana.set('pedidos')">
+    Pedidos ({{ pedidos().length }})</button>
+  <button [class.activa]="pestana() === 'inventario'" (click)="pestana.set('inventario')">Inventario</button>
+  <button [class.activa]="pestana() === 'pqrs'" (click)="pestana.set('pqrs')">PQRS ({{ pqrs().length }})</button>
+</nav>
+
+@switch (pestana()) {
+  @case ('pedidos') {
+    @for (p of pedidos(); track p.id) {
+      <article class="tarjeta">
+        <div class="fila-entre">
+          <div>
+            <h2>{{ p.id }}</h2>
+            <p class="tenue">{{ p.cliente }} · {{ p.fecha | date: 'd MMM, h:mm a' }} · pago {{ p.pago }}
+              @if (p.comprobante) { · comprobante: {{ p.comprobante }} }</p>
+          </div>
+          <span class="estado" [attr.data-estado]="p.estado">{{ p.estado }}</span>
+        </div>
+        <p>{{ p.items.length }} producto(s) · <b>{{ cop(p.totales.total) }}</b> ·
+          {{ p.entrega === 'domicilio' ? p.direccion : 'Recoge en punto de venta' }}</p>
+        <div class="acciones">
+          @for (a of acciones[p.estado]; track a.accion) {
+            <button class="boton-claro" (click)="ejecutar(p, a.accion)">{{ a.texto }}</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="tenue">No hay pedidos todavía.</p>
+    }
+  }
+  @case ('inventario') {
+    <div class="tarjeta tabla-scroll">
+      <table>
+        <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
+        <tbody>
+          @for (p of productos(); track p.id) {
+            <tr>
+              <td>{{ p.emoji }} {{ p.nombre }} · {{ p.marca }}</td>
+              <td>{{ cop(p.precio) }}</td>
+              <td><input class="campo corto" type="number" min="0" [(ngModel)]="stockNuevo[p.id]" /></td>
+              <td><button class="boton-claro" (click)="guardarStock(p)">Guardar</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @case ('pqrs') {
+    @for (q of pqrs(); track q.id) {
+      <article class="tarjeta">
+        <div class="fila-entre">
+          <h2>{{ q.id }} · {{ q.tipo }}</h2>
+          <span class="tenue">Responder antes del {{ q.fecha_limite | date: 'd MMM, h:mm a' }}</span>
+        </div>
+        <p class="tenue">{{ q.correo }}</p>
+        <p>{{ q.mensaje }}</p>
+        @if (q.respuesta) {
+          <p class="nota exito"><b>Respuesta:</b> {{ q.respuesta }}</p>
+        } @else {
+          <textarea class="campo" rows="2" [(ngModel)]="respuestas[q.id]" placeholder="Escribe la respuesta"></textarea>
+          <button class="boton-claro" (click)="responder(q)">Responder</button>
+        }
+      </article>
+    } @empty {
+      <p class="tenue">No hay PQRS radicadas.</p>
+    }
+  }
+}
