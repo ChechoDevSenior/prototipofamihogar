@@ -1,0 +1,24 @@
+<section class="tarjeta angosta">
+  <h1>Peticiones, quejas, reclamos y sugerencias</h1>
+  <p class="tenue">Te respondemos al correo en máximo 48 horas.</p>
+  @if (radicada(); as r) {
+    <div class="nota exito">
+      <p>Radicado <b>{{ r.id }}</b>. Te respondemos antes del
+        {{ r.fecha_limite | date: "d MMM 'a las' h:mm a" }}.</p>
+    </div>
+  }
+  <form class="formulario" (ngSubmit)="enviar()">
+    <label>Tipo
+      <select class="campo" name="tipo" [(ngModel)]="tipo">
+        @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+      </select>
+    </label>
+    <label>Correo
+      <input class="campo" type="email" name="correo" [(ngModel)]="correo" required />
+    </label>
+    <label>Mensaje
+      <textarea class="campo" name="mensaje" rows="4" [(ngModel)]="mensaje" required></textarea>
+    </label>
+    <button class="boton" type="submit">Enviar</button>
+  </form>
+</section>

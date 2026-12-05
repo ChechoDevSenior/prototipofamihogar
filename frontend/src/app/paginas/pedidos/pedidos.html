@@ -1,0 +1,28 @@
+<h1>Mis pedidos</h1>
+@for (p of pedidos(); track p.id) {
+  <article class="tarjeta">
+    <div class="fila-entre">
+      <div>
+        <h2>{{ p.id }}</h2>
+        <p class="tenue">{{ p.fecha | date: 'd MMM y, h:mm a' }} ·
+          {{ p.entrega === 'domicilio' ? 'Domicilio: ' + p.direccion : 'Recoger en punto de venta' }}</p>
+      </div>
+      <span class="estado" [attr.data-estado]="p.estado">{{ p.estado }}</span>
+    </div>
+    <ul class="lista-simple">
+      @for (i of p.items; track i.producto_id) {
+        <li>{{ i.cantidad }} × {{ i.nombre }} — {{ cop(i.precio * i.cantidad) }}</li>
+      }
+    </ul>
+    <p><b>Total: {{ cop(p.totales.total) }}</b> (pago: {{ p.pago }})</p>
+    @if (puedeReenviar(p)) {
+      <div class="nota">
+        <p>Tu comprobante fue rechazado. Tienes hasta el
+          {{ p.plazo_reenvio | date: 'd MMM, h:mm a' }} para enviar uno nuevo.</p>
+        <input type="file" accept="image/*,.pdf" (change)="reenviar(p, $event)" />
+      </div>
+    }
+  </article>
+} @empty {
+  <p class="tenue">Todavía no tienes pedidos.</p>
+}
