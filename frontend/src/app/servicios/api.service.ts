@@ -41,9 +41,9 @@ export class ApiService {
     return this.http.post<Sesion>(`${API_URL}/auth/login`, { correo, contrasena });
   }
 
-  cotizar(items: Item[]): Observable<Cotizacion> {
-    return this.http.post<Cotizacion>(`${API_URL}/cotizaciones`, { items });
-  }
+  cotizar(items: Item[], entrega: 'domicilio' | 'recoger'): Observable<Cotizacion> {
+  return this.http.post<Cotizacion>(`${API_URL}/cotizaciones`, { items, entrega });
+}
 
   crearPedido(datos: object): Observable<Pedido> {
     return this.http.post<Pedido>(`${API_URL}/pedidos`, datos);

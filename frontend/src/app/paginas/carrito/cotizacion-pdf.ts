@@ -19,6 +19,16 @@ export async function descargarCotizacion(cotizacion: Cotizacion, carrito: Carri
     doc.text(String(linea.cantidad), 120, y);
     doc.text(cop(linea.subtotal), 160, y);
   }
-  doc.setFont('helvetica', 'bold').text(`Total: ${cop(cotizacion.totales.total)}`, 120, y + 12);
+    y += 12;
+  doc.setFont('helvetica', 'normal');
+  doc.text(`Subtotal productos: ${cop(cotizacion.totales.subtotal)}`, 120, y);
+
+  y += 8;
+  doc.text(`Domicilio: ${cop(cotizacion.totales.domicilio)}`, 120, y);
+
+  y += 10;
+  doc.setFont('helvetica', 'bold');
+  doc.text(`TOTAL: ${cop(cotizacion.totales.total)}`, 120, y);
+
   doc.save('cotizacion-famihogar.pdf');
 }

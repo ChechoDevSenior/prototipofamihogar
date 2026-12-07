@@ -3,6 +3,7 @@ from typing import Callable
 
 from famihogar.dominio.carrito import Carrito
 from famihogar.dominio.cotizacion import Cotizacion
+from famihogar.dominio.tipos import Entrega
 from famihogar.dominio.result import Result
 
 
@@ -32,8 +33,14 @@ def armar_carrito(items, repo_productos) -> Result:
 
 
 def crear_cotizacion(items, repo_productos, ahora: datetime,
-                     generar_id: Callable[[str], str]) -> Result:
+                     generar_id: Callable[[str], str],
+                     entrega: str) -> Result:
     armado = armar_carrito(items, repo_productos)
     if not armado.ok:
         return armado
-    return Cotizacion.crear(generar_id("COT"), armado.valor, ahora)
+    return Cotizacion.crear(
+        generar_id("COT"),
+        armado.valor,
+        ahora,
+        Entrega(entrega)
+    )

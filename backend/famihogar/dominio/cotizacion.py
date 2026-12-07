@@ -31,9 +31,12 @@ class Cotizacion:
     totales: Totales
 
     @classmethod
-    def crear(cls, id: str, carrito: Carrito, ahora: datetime) -> Result:
+    def crear(cls, id: str, carrito: Carrito, ahora: datetime,
+              entrega: Entrega = Entrega.RECOGER) -> Result:
         if carrito.vacio():
             return Result.fallo("carrito_vacio")
+
         vence = sumar_dias_habiles(ahora.date(), DIAS_HABILES_VIGENCIA)
-        totales = Totales.calcular(carrito.lineas, Entrega.RECOGER)
+        totales = Totales.calcular(carrito.lineas, entrega)
+
         return Result.exito(cls(id, ahora, vence, totales))

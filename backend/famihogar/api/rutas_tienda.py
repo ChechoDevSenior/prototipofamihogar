@@ -25,8 +25,18 @@ def cotizar():
     datos = cuerpo_json()
     if datos is None:
         return error("datos_invalidos")
-    cotizada = crear_cotizacion(datos.get("items"), repo("productos"),
-                                ahora(), generar_id)
+
+    entrega = datos.get("entrega", "recoger")
+    if entrega not in {"domicilio", "recoger"}:
+        return error("datos_invalidos")
+
+    cotizada = crear_cotizacion(
+        datos.get("items"),
+        repo("productos"),
+        ahora(),
+        generar_id,
+        entrega
+    )
     return desde_result(cotizada, s.cotizacion, 201)
 
 

@@ -48,15 +48,15 @@ export class CarritoPagina {
   }
 
   protected cotizar(): void {
-    const carrito = this.servicio.carrito();
-    this.api.cotizar(carrito.aItems()).subscribe({
-      next: async (cotizacion) => {
-        await descargarCotizacion(cotizacion, carrito);
-        this.avisos.exito('Cotización descargada');
-      },
-      error: (e) => this.avisos.error(mensajeHttp(e)),
-    });
-  }
+  const carrito = this.servicio.carrito();
+  this.api.cotizar(carrito.aItems(), this.entrega()).subscribe({
+    next: async (cotizacion) => {
+      await descargarCotizacion(cotizacion, carrito);
+      this.avisos.exito('Cotización descargada');
+    },
+    error: (e) => this.avisos.error(mensajeHttp(e)),
+  });
+}
 
   protected confirmar(): void {
     if (!this.sesion.sesion()) {
