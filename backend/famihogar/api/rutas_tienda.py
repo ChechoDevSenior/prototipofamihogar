@@ -1,4 +1,5 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, g, jsonify, request
+from famihogar.api.seguridad import requiere_rol
 
 from famihogar.api import serializacion as s
 from famihogar.api.contexto import ahora, generar_id, repo
@@ -47,3 +48,15 @@ def pqrs():
         return error("datos_invalidos")
     radicada = radicar_pqrs(datos, repo("pqrs"), ahora(), generar_id)
     return desde_result(radicada, s.pqrs, 201)
+
+@bp.get("/pqrs/mias")
+@requiere_rol("cliente", "admin")
+def pqrs_mias():
+    solicitudes = repo("pqrs").listar(
+        correo=g.usuario["correo"]
+    )
+    solicitudes.sort(
+        key=lambda solicitud: solicitud.fecha,
+        reverse=True
+    )
+    return jsonify([s.pqrs(solicitud) for solicitud in solicitudes])

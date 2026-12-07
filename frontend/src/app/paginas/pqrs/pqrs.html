@@ -1,24 +1,67 @@
+
 <section class="tarjeta angosta">
   <h1>Peticiones, quejas, reclamos y sugerencias</h1>
   <p class="tenue">Te respondemos al correo en máximo 48 horas.</p>
+
   @if (radicada(); as r) {
     <div class="nota exito">
-      <p>Radicado <b>{{ r.id }}</b>. Te respondemos antes del
-        {{ r.fecha_limite | date: "d MMM 'a las' h:mm a" }}.</p>
+      <p>
+        Radicado <b>{{ r.id }}</b>. Te respondemos antes del
+        {{ r.fecha_limite | date: "d MMM 'a las' h:mm a" }}.
+      </p>
     </div>
   }
+
   <form class="formulario" (ngSubmit)="enviar()">
     <label>Tipo
       <select class="campo" name="tipo" [(ngModel)]="tipo">
-        @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+        @for (t of tipos; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
       </select>
     </label>
+
     <label>Correo
-      <input class="campo" type="email" name="correo" [(ngModel)]="correo" required />
+      <input class="campo" type="email" name="correo"
+        [(ngModel)]="correo" required />
     </label>
+
     <label>Mensaje
-      <textarea class="campo" name="mensaje" rows="4" [(ngModel)]="mensaje" required></textarea>
+      <textarea class="campo" name="mensaje" rows="4"
+        [(ngModel)]="mensaje" required></textarea>
     </label>
+
     <button class="boton" type="submit">Enviar</button>
   </form>
 </section>
+
+<section class="tarjeta">
+  <h2>Mis PQRS</h2>
+
+  @if (solicitudes().length) {
+    @for (r of solicitudes(); track r.id) {
+      <article class="bloque">
+        <h3>{{ r.tipo }} · Radicado {{ r.id }}</h3>
+        <p class="tenue">Fecha: {{ r.fecha | date: "d MMM y, h:mm a" }}</p>
+        <p>{{ r.mensaje }}</p>
+        <p class="tenue">
+          Plazo de respuesta: {{ r.fecha_limite | date: "d MMM y, h:mm a" }}
+        </p>
+
+        @if (r.respuesta) {
+          <div class="nota exito">
+            <b>Respuesta de FamiHogar</b>
+            <p>{{ r.respuesta }}</p>
+          </div>
+        } @else {
+          <p class="tenue">Estado: pendiente de respuesta.</p>
+        }
+      </article>
+    }
+  } @else {
+    <p class="tenue">
+      Aún no tienes solicitudes radicadas asociadas a tu cuenta.
+    </p>
+  }
+</section>
+

@@ -11,7 +11,7 @@ export const routes: Routes = [
   { path: '', component: CatalogoPagina, title: 'Catálogo | FamiHogar' },
   { path: 'carrito', component: CarritoPagina, title: 'Carrito | FamiHogar' },
   { path: 'pedidos', component: PedidosPagina, canActivate: [soloConSesion], title: 'Mis pedidos | FamiHogar' },
-  { path: 'pqrs', component: PqrsPagina, title: 'PQRS | FamiHogar' },
+  { path: 'pqrs', component: PqrsPagina, canActivate: [soloConSesion], title: 'PQRS | FamiHogar' },
   { path: 'ingreso', component: IngresoPagina, title: 'Ingresar | FamiHogar' },
   { path: 'admin', component: AdminPagina, canActivate: [soloAdmin], title: 'Administrador | FamiHogar' },
   { path: '**', redirectTo: '' },

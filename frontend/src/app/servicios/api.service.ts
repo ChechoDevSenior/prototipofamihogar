@@ -61,6 +61,10 @@ export class ApiService {
     return this.http.post<Pqrs>(`${API_URL}/pqrs`, datos);
   }
 
+  misPqrs(): Observable<Pqrs[]> {
+  return this.http.get<Pqrs[]>(`${API_URL}/pqrs/mias`);
+  }
+
   pedidosAdmin(): Observable<Pedido[]> {
     return this.http.get<Pedido[]>(`${API_URL}/admin/pedidos`);
   }
